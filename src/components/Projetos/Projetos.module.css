@@ -281,13 +281,29 @@
 }
 
 /* ─── Responsive ────────────────────────────────────────────── */
+
+/*
+ * min-width: 0 é essencial em itens de grid — o padrão `auto`
+ * permite que o item cresça além da coluna e quebre o layout.
+ */
+.destaqueMeta,
+.gallery {
+  min-width: 0;
+}
+
 @media (max-width: 900px) {
   .destaqueInner {
     grid-template-columns: 1fr;
+    gap: var(--spacing-md); /* reduz de 8rem para 2rem em coluna única */
   }
 }
 
 @media (max-width: 768px) {
+  .destaqueWrap {
+    padding: var(--spacing-md) 0;
+    overflow: hidden; /* garante que nada ultrapasse a seção navy */
+  }
+
   .itemInner {
     grid-template-columns: 1fr;
     gap: var(--spacing-xs);
@@ -317,9 +333,5 @@
   .thumb {
     min-width: 96px;
     flex-shrink: 0;
-  }
-
-  .destaqueWrap {
-    padding: var(--spacing-md) 0;
   }
 }
