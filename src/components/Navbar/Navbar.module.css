@@ -96,6 +96,12 @@
 
 /* ─── Mobile ────────────────────────────────────────────────── */
 @media (max-width: 768px) {
+  .navbar {
+    background-color: rgba(247, 248, 252, 0.97);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+
   .nav {
     position: fixed;
     top: var(--nav-height);
@@ -109,11 +115,12 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s ease;
+    z-index: 99;
   }
 
   .nav.open {
     opacity: 1;
-    pointer-events: all;
+    pointer-events: auto;
   }
 
   .navLink {
@@ -123,5 +130,7 @@
 
   .menuBtn {
     display: flex;
+    padding: 12px;
+    margin-right: -12px;
   }
 }
