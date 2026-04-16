@@ -102,12 +102,17 @@
     box-shadow: 0 1px 0 var(--color-border);
   }
 
+  /*
+   * Usando position: absolute (relativo ao .navbar que é position:fixed)
+   * em vez de position:fixed aninhado, que no iOS Safari fica relativo
+   * ao pai em vez do viewport — causando sobreposição errada.
+   */
   .nav {
-    position: fixed;
+    position: absolute;
     top: var(--nav-height);
     left: 0;
     right: 0;
-    bottom: 0;
+    height: calc(100vh - var(--nav-height));
     background-color: var(--color-bg);
     flex-direction: column;
     justify-content: center;
@@ -115,7 +120,6 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s ease;
-    z-index: 99;
   }
 
   .nav.open {

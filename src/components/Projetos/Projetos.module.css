@@ -299,7 +299,27 @@
     gap: var(--spacing-sm);
   }
 
+  /* Miniaturas em linha horizontal com scroll */
   .galleryThumbs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .galleryThumbs::-webkit-scrollbar {
     display: none;
+  }
+
+  .thumb {
+    min-width: 96px;
+    flex-shrink: 0;
+  }
+
+  .destaqueWrap {
+    padding: var(--spacing-md) 0;
   }
 }
