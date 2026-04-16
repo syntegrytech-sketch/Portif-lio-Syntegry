@@ -1,0 +1,125 @@
+.section {
+  padding: var(--spacing-xl) 0;
+  background-color: var(--color-navy);
+  color: var(--color-text-light);
+}
+
+.section p,
+.section :global(.section-label) {
+  color: rgba(245, 240, 235, 0.55);
+}
+
+.inner {
+  padding-bottom: var(--spacing-xl);
+}
+
+.top {
+  margin-bottom: var(--spacing-xl);
+}
+
+.top :global(.section-label) {
+  color: rgba(245, 240, 235, 0.4);
+  display: block;
+  margin-bottom: var(--spacing-md);
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-text-light);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+}
+
+.subLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 235, 0.35) !important;
+  margin-bottom: var(--spacing-md);
+}
+
+/* ─── Sectors ───────────────────────────────────────────────── */
+.sectorList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sectorItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: var(--color-text-light);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid rgba(245, 240, 235, 0.1);
+}
+
+.sectorItem:first-child {
+  border-top: 1px solid rgba(245, 240, 235, 0.1);
+}
+
+.sectorIcon {
+  font-size: 0.6rem;
+  color: rgba(245, 240, 235, 0.3);
+}
+
+/* ─── Regions ───────────────────────────────────────────────── */
+.regions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.region {
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid rgba(245, 240, 235, 0.1);
+}
+
+.regionHeader {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.regionCode {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: rgba(245, 240, 235, 0.35);
+}
+
+.regionName {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--color-text-light);
+}
+
+.regionDesc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(245, 240, 235, 0.5) !important;
+}
+
+/* ─── Divider override ──────────────────────────────────────── */
+.section + div .divider,
+.section :global(.divider) {
+  background-color: rgba(245, 240, 235, 0.1);
+}
+
+@media (max-width: 768px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+}
